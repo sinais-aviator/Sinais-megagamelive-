@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SALA DE SINAIS</title>
+
+<style>
+:root{
+--bg:#000033;
+--card:#1c1c1c;
+--text:#f0f0f0;
+--orange:#ff8c00;
+--red:#ff004f;
+--blue:#1a007b;
+--purple:#6a00ff;
+--online:#00ff55;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:var(--bg);
+color:var(--text);
+display:flex;
+justify-content:center;
+padding:10px;
+}
+
+.container{
+max-width:800px;
+width:100%;
+}
+
+/* ===== TOPO ===== */
+.top-header{
+text-align:center;
+margin-bottom:18px;
+}
+
+.top-title{
+margin=0;
+padding=0;
+font-size:2.6em;
+font-weight:900;
+letter-spacing:2px;
+line-height:1.1;
+background:linear-gradient(90deg,#ff8c00,#ff004f,#ff8c00);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 12px rgba(255,140,0,.5);
+}
+
+.top-notice{
+margin-top:14px;
+border:2px solid var(--orange);
+border-radius:16px;
+padding:18px 16px;
+font-size:1.05em;
+line-height:1.5;
+background:#141428;
+box-shadow:0 0 20px rgba(255,140,0,.3);
+}
+
+/* ===== ONLINE ===== */
+.online{
+display:flex;
+justify-content:center;
+align-items:center;
+font-weight:bold;
+margin:16px 0;
+}
+
+.dot{
+width:12px;
+height:12px;
+background:var(--online);
+border-radius:50%;
+margin-right:8px;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(0,255,85,.7)}
+70%{box-shadow:0 0 0 10px rgba(0,255,85,0)}
+100%{box-shadow:0 0 0 0 rgba(0,255,85,0)}
+}
+
+/* ===== BOTÕES ===== */
+.buttons{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.btn{
+flex:1;
+padding:12px;
+border-radius:30px;
+font-weight:bold;
+text-align:center;
+text-decoration:none;
+color:#fff;
+}
+
+.register{
+background:linear-gradient(90deg,#ff8c00,#ff004f);
+}
+
+/* ===== INFO ===== */
+.info{
+display:flex;
+justify-content:space-between;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+/* ===== GRID ===== */
+.grid{
+display:grid;
+grid-template-columns:repeat(6,1fr);
+gap:6px;
+background:#151525;
+padding:10px;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+.item{
+padding:8px 3px;
+text-align:center;
+font-size:.75em;
+font-weight:bold;
+border-radius:6px;
+}
+
+.red{background:var(--red)}
+.blue{background:var(--blue)}
+.purple{background:var(--purple)}
+
+/* ===== LOG ===== */
+#log{
+background:var(--card);
+padding:12px;
+border-left:5px solid #36a5ff;
+border-radius:8px;
+text-align:center;
+margin-bottom:15px;
+}
+
+/* ===== RODAPÉ ===== */
+.disclaimer{
+text-align:center;
+color:#ff004f;
+font-size:.85em;
+}
+
+@media(max-width:600px){
+.grid{grid-template-columns:repeat(4,1fr)}
+.info{flex-direction:column;gap:8px;align-items:center}
+.top-title{font-size:2.2em}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- TOPO -->
+<div class="top-header">
+    <div class="top-title">SALA DE SINAIS</div>
+    <div class="top-notice">
+        Caro jogador, para garantir o funcionamento correto do nosso sistema de sinais,
+        é necessário criar uma conta na plataforma recomendada através do botão abaixo.
+    </div>
+</div>
+
+<!-- ONLINE -->
+<div class="online">
+<span class="dot"></span>
+<span id="online">650</span> pessoas online
+</div>
+
+<!-- BOTÃO -->
+<div class="buttons">
+<a href="https://www.megagamelive.com/affiliates/?btag=2443300" target="_blank" class="btn register">
+🔥 Criar Conta
+</a>
+</div>
+
+<!-- INFO -->
+<div class="info">
+<div>⏱ Próximo sinal: <span id="timer">60s</span></div>
+<div>⚙️ Automático</div>
+</div>
+
+<!-- SINAIS -->
+<div class="grid" id="grid"></div>
+
+<!-- LOG -->
+<div id="log">Aguardando sinais...</div>
+
+<p class="disclaimer">
+Apenas para maiores de 18 anos. Jogue com responsabilidade.
+</p>
+
+</div>
+
+<script>
+const grid=document.getElementById("grid");
+const timerEl=document.getElementById("timer");
+const log=document.getElementById("log");
+const online=document.getElementById("online");
+
+let timer=60;
+
+function pad(n){return n.toString().padStart(2,"0");}
+
+function randomColor(){
+return ["red","blue","purple"][Math.floor(Math.random()*3)];
+}
+
+function gerarSinais(){
+grid.innerHTML="";
+const h=new Date().getHours();
+for(let i=0;i<24;i++){
+const m=Math.floor(Math.random()*60);
+const s=Math.floor(Math.random()*60);
+const div=document.createElement("div");
+div.className=`item ${randomColor()}`;
+div.textContent=`${pad(h)}:${pad(m)}:${pad(s)}`;
+grid.appendChild(div);
+}
+}
+
+function atualizarTimer(){
+timer--;
+timerEl.textContent=timer+"s";
+if(timer<=0){
+timer=60;
+gerarSinais();
+}
+}
+
+function atualizarLog(){
+const nomes=["João","Maria","Carlos","Ana","Paulo","Helena","Bruno","Laura","Rui","Inês"];
+const nome=nomes[Math.floor(Math.random()*nomes.length)];
+if(Math.random()<0.5){
+log.innerHTML=`<b>${nome}</b> entrou na sala de sinais`;
+}else{
+const ganho=Math.floor(Math.random()*6000)+1000;
+log.innerHTML=`✅ <b>${nome}</b> ganhou ${ganho} MT com os sinais`;
+}
+}
+
+function atualizarOnline(){
+online.textContent=Math.floor(Math.random()*300)+550;
+}
+
+gerarSinais();
+setInterval(atualizarTimer,1000);
+setInterval(atualizarLog,5000);
+setInterval(atualizarOnline,4000);
+</script>
+
+</body>
+</html>
